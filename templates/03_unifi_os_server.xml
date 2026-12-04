@@ -12,25 +12,25 @@
   <ReadMe>https://github.com/Gill-Bates/unifi-os-server#readme</ReadMe>
   <Overview>Run UniFi OS Server on Unraid in one container. Manage your network and device adoption through the UniFi OS interface, with Identity Hub and the supporting services bundled together.&#13;
 &#13;
-Set UOS_SYSTEM_IP to a hostname or host IP your devices can reach. The container needs cgroup v2 and persistent data mounts. First boot can take several minutes.&#13;
+Set UOS_SYSTEM_IP to a hostname or host IP your devices can reach for reliable adoption. The container can start without it. The host needs cgroup v2, persistent data mounts, at least 2 GB RAM (3 GB or more recommended), and at least 10 GB free at installation. First boot can take several minutes.&#13;
 &#13;
 Open the HTTPS Web UI after startup; its default certificate is self-signed.</Overview>
   <Category>Network:Management</Category>
   <WebUI>https://[IP]:[PORT:443]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/templates/03_unifi_os_server.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/icons/03_unifi_os_server.png</Icon>
-  <ExtraParams>--restart unless-stopped --cgroupns=host --cap-add=NET_RAW --cap-add=NET_ADMIN --stop-signal SIGRTMIN+3 --tmpfs /run:exec --tmpfs /run/lock --tmpfs /tmp:exec --tmpfs /var/lib/journal --tmpfs /var/opt/unifi/tmp:size=64m</ExtraParams>
+  <ExtraParams>--restart unless-stopped --cgroupns=host --cap-add=NET_RAW --cap-add=NET_ADMIN --security-opt=no-new-privileges:true --log-driver=json-file --log-opt=max-size=50m --log-opt=max-file=5 --stop-signal SIGRTMIN+3 --tmpfs /run:exec --tmpfs /run/lock --tmpfs /tmp:exec --tmpfs /var/opt/unifi/tmp:size=64m</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <Date>2026-11-17</Date>
-  <Changes>Added the missing optional service ports and shortened the installation guidance.</Changes>
-  <Config Name="UOS System IP/Hostname" Target="UOS_SYSTEM_IP" Default="" Mode="" Description="REQUIRED: IP address or hostname of your Docker host (e.g. 192.168.1.10). Used for UniFi device adoption and remote management." Type="Variable" Display="always" Required="true" Mask="false" />
+  <Date>2026-12-04</Date>
+  <Changes>Aligned runtime options with Docker Compose: enabled no-new-privileges and log rotation, removed the obsolete journal tmpfs, and clarified adoption, resource requirements, and optional ports.</Changes>
+  <Config Name="UOS System IP/Hostname" Target="UOS_SYSTEM_IP" Default="" Mode="" Description="Recommended for reliable adoption: IP address or hostname your UniFi devices can reach (e.g. 192.168.1.10). The container can start without this value." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Hardware Platform" Target="HARDWARE_PLATFORM" Default="|synology" Mode="" Description="Leave empty for standard hardware, or set to 'synology' if running on a Synology NAS." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Show systemd journal in Docker logs" Target="UOS_SHOW_JOURNAL" Default="false|true" Mode="" Description="Forward the full systemd journal to Docker logs. Default false shows only the startup banner and entrypoint summary." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
   <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="Container timezone (e.g. UTC, Europe/Berlin)" Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="UniFi OS Server GUI" Target="443" Default="11443" Mode="tcp" Description="UniFi OS Server GUI/API Port (container listens on 443, mapped to host port 11443)" Type="Port" Display="always" Required="true" Mask="false" />
   <Config Name="Device Communication" Target="8080" Default="8080" Mode="tcp" Description="Device and application communication port (required for adoption)" Type="Port" Display="always" Required="true" Mask="false" />
-  <Config Name="UniFi Network App" Target="8443" Default="8443" Mode="tcp" Description="UniFi Network Application GUI/API" Type="Port" Display="always" Required="true" Mask="false" />
+  <Config Name="UniFi Network App" Target="8443" Default="8443" Mode="tcp" Description="Optional UniFi Network Application GUI/API" Type="Port" Display="always" Required="false" Mask="false" />
   <Config Name="Hotspot Portal" Target="8444" Default="8444" Mode="tcp" Description="Secure Portal for Hotspot" Type="Port" Display="always" Required="false" Mask="false" />
   <Config Name="STUN" Target="3478" Default="3478" Mode="udp" Description="STUN for device adoption" Type="Port" Display="always" Required="true" Mask="false" />
   <Config Name="Device Discovery" Target="10003" Default="10003" Mode="udp" Description="Device discovery during adoption" Type="Port" Display="always" Required="true" Mask="false" />
@@ -43,7 +43,7 @@ Open the HTTPS Web UI after startup; its default certificate is self-signed.</Ov
   <Config Name="Hotspot Redirect 8881" Target="8881" Default="8881" Mode="tcp" Description="Optional hotspot portal redirect port." Type="Port" Display="advanced" Required="false" Mask="false">8881</Config>
   <Config Name="Hotspot Redirect 8882" Target="8882" Default="8882" Mode="tcp" Description="Optional hotspot portal redirect port." Type="Port" Display="advanced" Required="false" Mask="false">8882</Config>
   <Config Name="Remote Syslog" Target="5514" Default="5514" Mode="udp" Description="Optional remote syslog capture port." Type="Port" Display="advanced" Required="false" Mask="false">5514</Config>
-  <Config Name="cgroup (systemd)" Target="/sys/fs/cgroup" Default="/sys/fs/cgroup" Mode="rw" Description="REQUIRED: read-write cgroup mount for systemd as PID 1. Without this the container does not start unless Privileged=true." Type="Path" Display="advanced" Required="true" Mask="false">/sys/fs/cgroup</Config>
+  <Config Name="cgroup (systemd)" Target="/sys/fs/cgroup" Default="/sys/fs/cgroup" Mode="rw" Description="REQUIRED: read-write cgroup v2 mount for systemd as PID 1. Keep the host cgroup namespace option and Privileged=false." Type="Path" Display="advanced" Required="true" Mask="false">/sys/fs/cgroup</Config>
   <Config Name="Persistent Data" Target="/persistent" Default="/mnt/user/docker/unifi-os/persistent" Mode="rw" Description="Path for persistent container data" Type="Path" Display="always" Required="true" Mask="false" />
   <Config Name="Logs" Target="/var/log" Default="/mnt/user/docker/unifi-os/logs" Mode="rw" Description="Path for container logs" Type="Path" Display="always" Required="true" Mask="false" />
   <Config Name="UniFi Data" Target="/data" Default="/mnt/user/docker/unifi-os/data" Mode="rw" Description="Path for UniFi application data" Type="Path" Display="always" Required="true" Mask="false" />
