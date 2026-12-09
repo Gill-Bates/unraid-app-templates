@@ -19,11 +19,11 @@ Open the HTTPS Web UI after startup; its default certificate is self-signed.</Ov
   <WebUI>https://[IP]:[PORT:443]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/templates/03_unifi_os_server.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/icons/03_unifi_os_server.png</Icon>
-  <ExtraParams>--restart unless-stopped --cgroupns=host --cap-add=NET_RAW --cap-add=NET_ADMIN --log-driver=json-file --log-opt=max-size=50m --log-opt=max-file=5 --stop-signal SIGRTMIN+3 --tmpfs /run:exec --tmpfs /run/lock --tmpfs /tmp:exec --tmpfs /var/opt/unifi/tmp:size=64m</ExtraParams>
+  <ExtraParams>--restart unless-stopped --cgroupns=host --cap-add=NET_RAW --cap-add=NET_ADMIN --log-driver=json-file --log-opt=max-size=50m --log-opt=max-file=5 --stop-signal SIGRTMIN+3 --stop-timeout 120 --tmpfs /run:exec --tmpfs /run/lock --tmpfs /tmp:exec --tmpfs /var/opt/unifi/tmp:size=64m</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <Date>2026-12-04</Date>
-  <Changes>Aligned runtime options with Docker Compose: enabled log rotation, removed the obsolete journal tmpfs, and clarified adoption, resource requirements, and optional ports.</Changes>
+  <Date>2026-12-09</Date>
+  <Changes>Added a 120 s stop timeout so MongoDB and PostgreSQL shut down cleanly on container stop or restart, matching stop_grace_period in Docker Compose.</Changes>
   <Config Name="UOS System IP/Hostname" Target="UOS_SYSTEM_IP" Default="" Mode="" Description="Recommended for reliable adoption: IP address or hostname your UniFi devices can reach (e.g. 192.168.1.10). The container can start without this value." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Hardware Platform" Target="HARDWARE_PLATFORM" Default="|synology" Mode="" Description="Leave empty for standard hardware, or set to 'synology' if running on a Synology NAS." Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Show systemd journal in Docker logs" Target="UOS_SHOW_JOURNAL" Default="false|true" Mode="" Description="Forward the full systemd journal to Docker logs. Default false shows only the startup banner and entrypoint summary." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
