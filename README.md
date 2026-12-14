@@ -14,6 +14,7 @@ Each template lives in `templates/` and uses the Unraid `Container version="2"` 
 | fetchly | Saves video and audio from YouTube, TikTok, Instagram and Facebook into your own library. | [`04_fetchly.xml`](templates/04_fetchly.xml) | [Gill-Bates/fetchly](https://github.com/Gill-Bates/fetchly) | [Issues](https://github.com/Gill-Bates/fetchly/issues) |
 | rct-manager | REST API gateway for RCT Power inverters with an admin GUI. | [`05_rct-manager.xml`](templates/05_rct-manager.xml) | [Gill-Bates/rct-manager](https://github.com/Gill-Bates/rct-manager) | [Issues](https://github.com/Gill-Bates/rct-manager/issues) |
 | justup | Self-hosted monitoring of websites, APIs, hosts, TCP/UDP ports and TLS certificates with email or Signal alerts. | [`06_justup.xml`](templates/06_justup.xml) | [Gill-Bates/justup](https://github.com/Gill-Bates/justup) | [Issues](https://github.com/Gill-Bates/justup/issues) |
+| goaway | Lightweight DNS sinkhole that blocks ads, trackers and malicious domains network-wide, with a web dashboard and real-time statistics. | [`07_goaway.xml`](templates/07_goaway.xml) | [pommee/goaway](https://github.com/pommee/goaway) | [Issues](https://github.com/pommee/goaway/issues) |
 
 Descriptions are shortened from the `<Overview>` of each template.
 
