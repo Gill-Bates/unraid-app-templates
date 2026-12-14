@@ -14,7 +14,9 @@
 &#13;
 It comes with a web dashboard, customizable blocking rules and real-time statistics, and has a low resource footprint.&#13;
 &#13;
-Point your router or clients to the Unraid host as DNS server. Port 53 must be free on the chosen IP; if another service already uses it, assign the container its own IP (custom network such as br0) or change the DNS port. GoAway is still a 0.x release and may change between versions.</Overview>
+Point your router or clients to the Unraid host as DNS server. Port 53 must be free on the chosen IP; if another service already uses it, assign the container its own IP (custom network such as br0) or change the DNS port. GoAway is still a 0.x release and may change between versions.&#13;
+&#13;
+On first start the user admin gets a random password. Read it from the container log and change it at first login.</Overview>
   <Category>Network:Other Tools:Security</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/templates/07_goaway.xml</TemplateURL>
