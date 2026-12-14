@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>goaway</Name>
+  <Repository>pommee/goaway:latest</Repository>
+  <Registry>https://hub.docker.com/r/pommee/goaway</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/pommee/goaway/issues</Support>
+  <Project>https://github.com/pommee/goaway</Project>
+  <ReadMe>https://pommee.github.io/goaway</ReadMe>
+  <Overview>GoAway is a lightweight DNS sinkhole that blocks ads, trackers and malicious domains at the network level, before they reach your devices.&#13;
+&#13;
+It comes with a web dashboard, customizable blocking rules and real-time statistics, and has a low resource footprint.&#13;
+&#13;
+Point your router or clients to the Unraid host as DNS server. Port 53 must be free on the chosen IP; if another service already uses it, assign the container its own IP (custom network such as br0) or change the DNS port. GoAway is still a 0.x release and may change between versions.</Overview>
+  <Category>Network:Other Tools:Security</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/templates/07_goaway.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Gill-Bates/unraid-app-templates/main/icons/07_goaway.png</Icon>
+  <ExtraParams>--restart unless-stopped --cap-add NET_BIND_SERVICE --cap-add NET_RAW</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Date>2026-12-13</Date>
+  <Changes>Initial Unraid template with DNS and Web UI ports, persistent config and data, and the capabilities required by the project's Docker setup.</Changes>
+
+  <Config Name="DNS Port (TCP)" Target="53" Default="53" Mode="tcp" Description="Host port for DNS over TCP. Must match the DNS Port variable below." Type="Port" Display="always" Required="true" Mask="false">53</Config>
+  <Config Name="DNS Port (UDP)" Target="53" Default="53" Mode="udp" Description="Host port for DNS over UDP. Must match the DNS Port variable below." Type="Port" Display="always" Required="true" Mask="false">53</Config>
+  <Config Name="Web UI Port" Target="8080" Default="8080" Mode="tcp" Description="Host port for the GoAway dashboard. Must match the Web UI Port variable below." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Config" Target="/app/config" Default="/mnt/user/appdata/goaway/config" Mode="rw" Description="Custom settings.yaml configuration. Keep this path when updating." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/goaway/config</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/goaway/data" Mode="rw" Description="Database storage location. Keep this path when updating." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/goaway/data</Config>
+  <Config Name="DNS Port" Target="DNS_PORT" Default="53" Mode="" Description="Port the DNS server listens on inside the container. If you change it, change both DNS port mappings (container port) to the same value." Type="Variable" Display="advanced" Required="false" Mask="false">53</Config>
+  <Config Name="Web UI Port Variable" Target="WEBSITE_PORT" Default="8080" Mode="" Description="Port the dashboard listens on inside the container. If you change it, change the Web UI port mapping (container port) to the same value." Type="Variable" Display="advanced" Required="false" Mask="false">8080</Config>
+</Container>
